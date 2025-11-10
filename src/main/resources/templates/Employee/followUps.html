@@ -1,0 +1,80 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AR Programming |Employee FollowUps </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <link rel="stylesheet" href="/css/emp_style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+    	#noFollowUp, #followUp, #followupCustomers
+    	{
+    		display:none;
+    	}
+    
+    </style>
+
+  </head>
+  
+  <body>
+    <!-- Main Start -->
+	<div th:replace="/employee/components/sidebar :: sidebar"></div>
+	<div th:replace="/employee/components/InquiryModal :: InquiryModal"></div>
+  <main>
+	 <div class="content">
+         <div class="border-bottom mb-4">
+        	<h1 th:text=" 'Welcome : '+${employee.name}"></h1>
+            <p>Employee FollowUps Management Panel here you can add new FollowUps</p>  
+        </div>
+              
+	 	<div class="card p-5 shadow-lg col-10 col-md-6 mx-auto">
+	 		<div id="date mt-5">
+       			<label class="form-label">Follow Up Date</label>
+         	    <input type="date" name="followUpDate" id="followUpDate" class="form-control">
+      			</div>
+      			<div class="text-danger my-3 h2" id="noFollowUp">Sorry, No follow-ups found....!!</div>
+      			<div id="followupCustomers">     			
+	      			<table class="table table-bordered table-striped table-hover my-3" >
+		               <thead>
+		                	<tr class="table-primary">
+		                       <th>Customer Phone No</th>
+		                       <th>See More</th>
+		                    </tr>  
+		               </thead>
+		               <tbody id="followuptbody">
+		                    
+		               </tbody> 
+		           </table>  
+      	       </div>		
+	 	</div>
+	 	
+	 	<div class="card p-5 shadow-lg col-12 mx-auto mt-5" id="followUp">
+	 		<p class="text-primary my-3 fw-bold display-6">Discussion Details</p>
+	 		<h2  class="my-3 h1 " id="customerName"></h2>
+	 		 <table class="table table-bordered table-striped table-hover" >
+	              
+	               <thead>
+	                	<tr class="table-dark border">
+	                       <th>Intrested Course</th>
+	                       <th>Discussion</th>
+	                       <th>Inquiry type</th>
+	                       <th>Call Type</th>
+	                       <th>Inquiry Date/Time</th>
+	                   </tr>
+	               </thead>
+	               <tbody id="tbody">
+	                  
+	               </tbody>  
+	              </table>  
+	              <button class="btn btn-primary my-3" data-bs-toggle="modal" data-bs-target="#continueQuery">Add New Discussion</button>
+	 	   </div>
+      </div>
+   </main>
+    <!-- Main end -->
+    <script th:replace="/employee/components/InquiryModal :: InquiryModal"></script>
+    <script th:replace="/employee/components/getInquiryByPhone :: getInquiryByPhone"></script>
+	<script th:replace="/employee/components/getFollowUpsByDate :: getFollowUpsByDate"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
+  </body>
+</html>

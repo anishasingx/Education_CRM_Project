@@ -1,0 +1,56 @@
+
+	<div th:fragment="getInquiryByPhone">
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+		<script >
+   function getInquiry(number)
+  {
+	 $.ajax(
+	 {
+		url : "/employee/api/searchByPhoneNo",
+		type: "GET",
+		data: {phoneno: number},
+
+		success:function(response){
+			
+			 $("#tbody").empty();
+			 if(response.length > 0)
+			 {
+					$.each(response, function(index,inquiry){
+							let row = `
+ 							 <tr>
+                        		<td>${inquiry.intrestedCourse}</td>
+                        		<td>${inquiry.discussion}</td>
+                        		<td>${inquiry.inqueryType}</td>
+                        		<td>${inquiry.callType}</td>
+                        		<td>${inquiry.inquiryDate}</td>
+                        		
+                    		</tr>
+							`;
+							
+								$("#tbody").append(row);
+
+					      })
+							
+							$("#followUp").show();
+							
+							let customerName = response[0].customerName
+							$("#customerName").text("Customer Name : " + customerName);
+
+							$("#phone").val(number);
+							$("#name").val(customerName);		
+			  }
+			else
+			{
+				$("#followUp").hide();
+				$("#customerName").text(" No Customer Found ");
+				$("#phone").val("");
+				$("#name").val("");
+			}
+		  },
+		 error: function(error){
+			alert(error);
+		 }
+	 });
+  }
+			
+	</script>	</div>

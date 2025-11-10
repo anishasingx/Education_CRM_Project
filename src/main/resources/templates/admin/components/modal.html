@@ -1,0 +1,40 @@
+<div th:fragment = "modal">
+
+<!-- Modal -->
+<div class="modal fade" id="deleteModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Delete Confirmation</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are You Sure Want To Delete this ?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="yesbtn">Yes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+	function confirmDelete(event, url)
+	{
+		event.preventDefault();
+		let deleteModal = new bootstrap.Modal(document.getElementById("deleteModal"));
+		deleteModal.show();
+		
+		const yesbtn = document.getElementById("yesbtn");
+		yesbtn.onclick = function()
+		{
+			deleteModal.hide();
+			window.location=url;
+		}	
+	}
+	
+</script>
+
+</div>
+

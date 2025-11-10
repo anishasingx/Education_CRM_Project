@@ -1,0 +1,62 @@
+<div th:fragment="searchByPhoneNo">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script >
+   function searchInquiry()
+  {
+	 let number = $("#phnno").val();
+	 $.ajax(
+	 {
+		url : "/employee/api/searchByPhoneNo",
+		type: "GET",
+		data: {phoneno: number},
+
+		success:function(response){
+		$("#tbody").empty();
+			 if(response.length > 0)
+			 {
+					$.each(response, function(index,inquiry){
+							let row = `
+ 							 <tr>
+                        		<td>${inquiry.intrestedCourse}</td>
+                        		<td>${inquiry.discussion}</td>
+                        		<td>${inquiry.inqueryType}</td>
+                        		<td>${inquiry.callType}</td>
+                        		<td>${inquiry.inquiryDate}</td>
+                        		<td>${inquiry.status}</td>
+                    		</tr>
+							`;
+								$("#tbody").append(row);
+
+					      })
+					
+							let customerName = response[0].customerName
+							$("#customerName").text("Customer Name : " + customerName).show();
+
+							$("#newbtn").hide();
+
+								$("#phone").val(number);
+								$("#name").val(customerName);
+
+							$("#inquirydata").show();
+							$("#continuebtn").show();
+
+							
+			  }
+			else
+			{
+				$("#inquirydata").hide();
+				$("#continuebtn").hide();
+				$("#newbtn").show();
+				$("#customerName").text(" No Customer Found ").show();
+			}
+		  },
+		 error: function(error){
+			alert(error);
+		 }
+	 });
+	
+
+  }
+			
+	</script>
+</div>

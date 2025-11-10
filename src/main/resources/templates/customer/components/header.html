@@ -1,0 +1,38 @@
+ <!-- Navbar Start -->
+     <nav class="navbar navbar-expand-lg bg-primary " th:fragment="header">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex gap-2 align-items-center" href="/index.html">
+        <img src="/img/logo.jpg" alt="ARProgramming" height="70px" class="rounded-circle d-block">
+        <span class="h4 text-white d-block pt-2 ">AR Programming</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list text-white fs-1"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbar">
+
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-2 align-content-center">
+          <li class="nav-item">
+            <a class="nav-link active text-white" aria-current="page" href="/index">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active text-white" aria-current="page" href="/feedback">Feedback</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link active text-white" aria-current="page" href="/mycourses">My Courses</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link active text-white" aria-current="page" href="/profile" th:text="'Hello, ' + ${sessionUser.name}"><i class="bi bi-person-circle"></i></a>
+          </li>
+          
+        </ul>
+        <div>
+          <a href="/logout" class="btn btn-info text-white btn-sm">Logout</a>
+          
+        </div>
+      </div>
+    </div>
+    </nav>
+    <!-- Navbar End -->
+  

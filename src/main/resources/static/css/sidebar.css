@@ -1,0 +1,37 @@
+
+.sidebar
+{
+    background-color: rgb(0, 0, 0);
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+}
+.nav-link
+{
+    color: white;
+    padding: 15px;
+}
+.nav-link:hover{
+    color: white;
+    background-color: rgb(172, 35, 35);
+}
+.content
+{
+    margin-left: 250px;
+    padding: 10px;
+}
+@media (max-width:700px)
+{
+  .sidebar 
+  {
+    width: 50px;
+  } 
+  .nav-link span
+  {
+    display: none;
+  }
+  .content
+  {
+    margin-left: 50px;
+  }
+}
